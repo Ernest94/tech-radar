@@ -7,61 +7,44 @@ status: "New"
 
 <h4>Description:</h4>
 <p>
-  Property-based testing flips the usual way of writing tests. Instead of picking individual example inputs and
-  their expected outputs, you describe properties that must hold for every valid input, for example "decoding an
-  encoded value gives back the original" or "a sorted list has the same length as the input". A library then
-  generates hundreds of inputs to try to break that property. When it finds a failing case, it shrinks the input
-  down to the smallest case that still fails, so the bug report stays readable.<br />
-  This makes it very good at finding edge cases nobody thought to write down: empty strings, unicode, boundary
-  numbers, unexpected orderings or combinations of values.
+  Property-based testing flips the usual way of writing tests. Instead of choosing example inputs, you describe
+  properties that must hold for every valid input, such as "decoding an encoded value gives back the original". A
+  library generates hundreds of inputs to break the property and shrinks any failure to the smallest case that still
+  fails. This makes it very good at finding edge cases nobody thought of.
 </p>
 <p>
-  Here are a few examples of property-based testing libraries (not an exhaustive list):
+  Examples of libraries (not an exhaustive list): Hypothesis (Python), fast-check (JavaScript/TypeScript), jqwik
+  (Java), FsCheck (.NET).
 </p>
-<ul>
-  <li>Hypothesis for Python (hypothesis.works).</li>
-  <li>fast-check for JavaScript and TypeScript (fast-check.dev).</li>
-  <li>jqwik for Java (jqwik.net).</li>
-  <li>FsCheck for .NET (fscheck.github.io/FsCheck).</li>
-</ul>
 <p>
-  The idea is now also reaching the user interface. Bombadil (github.com/antithesishq/bombadil), the open source
-  successor to Quickstrom, explores a web application on its own and checks properties you write in a TypeScript
-  specification, including properties over time such as "the loading spinner always disappears eventually" or "an
-  error message is always shown when the form is invalid". Instead of scripting click paths, you describe what must
-  hold, and the tool searches for a sequence of actions that breaks it.
+  The idea is now reaching the UI: Bombadil (github.com/antithesishq/bombadil) explores a web app on its own and
+  checks properties you write in TypeScript.
 </p>
 
 <h4>Pros:</h4>
 <ul>
-  <li><strong>Finds unexpected edge cases:</strong> Generated inputs cover combinations that hand-written examples
-    rarely reach, which surfaces bugs before your users do.</li>
+  <li><strong>Finds unexpected edge cases:</strong> Generated inputs reach combinations that hand-written examples
+    rarely cover.</li>
   <li><strong>Minimal failing examples:</strong> Shrinking reduces a failure to the smallest input that reproduces
-    it, which makes debugging much faster.</li>
-  <li><strong>Tests describe behaviour:</strong> A property documents the rule the code must follow, not just a few
-    examples of it.</li>
+    it, which makes debugging faster.</li>
   <li><strong>Complements existing tests:</strong> It works alongside example-based unit, API and end-to-end tests
     rather than replacing them.</li>
 </ul>
 
 <h4>Cons:</h4>
 <ul>
-  <li><strong>Learning curve:</strong> Finding good properties takes practice. Weak properties pass easily and give
-    false confidence.</li>
-  <li><strong>Custom generators:</strong> Realistic domain data often needs custom input generators, which take time
-    to build and maintain.</li>
-  <li><strong>Longer runs:</strong> Running hundreds of cases per property is slower than a single example, which
-    needs attention in large suites and CI pipelines.</li>
-  <li><strong>Early for UI testing:</strong> Property-based tools for web interfaces such as Bombadil are still very
-    young, so expect changes and limited community experience.</li>
+  <li><strong>Learning curve:</strong> Finding good properties takes practice, and weak properties give false
+    confidence.</li>
+  <li><strong>Custom generators:</strong> Realistic domain data often needs custom input generators.</li>
+  <li><strong>Longer runs:</strong> Hundreds of cases per property make test runs slower than a single example.</li>
+  <li><strong>Early for UI testing:</strong> Tools such as Bombadil are still very young.</li>
 </ul>
 
 <h4>Conclusion:</h4>
 <p>
-  Property-based testing is a proven technique in functional programming and is supported by mature libraries in
-  most languages, yet it is still rarely used in test automation teams. It is especially valuable for parsers,
-  serialisation, calculations, validation rules and state machines, where the space of possible inputs is too large
-  to cover with examples. The step to UI testing with tools like Bombadil is promising but early.<br />
-  We recommend assessing property-based testing: start with one module where edge cases matter and see what it
-  finds.
+  Property-based testing is a proven technique with mature libraries in most languages, yet it is still rarely used
+  in test automation teams. It is especially valuable for parsers, calculations, validation rules and state
+  machines, where the possible inputs are too many to cover with examples. The step to UI testing is promising but
+  early.<br />
+  We recommend assessing it: start with one module where edge cases matter and see what it finds.
 </p>
